@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nurani_splash_bg_light">#F6FBF5</color>
+    <color name="nurani_splash_bg_dark">#141816</color>
+    <color name="nurani_primary">#1B5E20</color>
+</resources>

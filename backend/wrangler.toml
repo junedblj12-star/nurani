@@ -1,0 +1,13 @@
+name = "nurani-audio-backend"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+QF_OAUTH_URL = "https://oauth2.quran.foundation/oauth2/token"
+QF_API_BASE_URL = "https://apis.quran.foundation/content/api/v4"
+QF_AUDIO_CDN_BASE = "https://verses.quran.foundation/"
+
+# Rahasia OAuth TIDAK BOLEH ditulis di sini.
+# Pasang melalui environment secret Cloudflare:
+#   npx wrangler secret put QF_CLIENT_ID
+#   npx wrangler secret put QF_CLIENT_SECRET

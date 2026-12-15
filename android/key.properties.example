@@ -1,0 +1,5 @@
+# Salin file ini menjadi android/key.properties (JANGAN pernah di-commit ke Git!)
+storePassword=GANTI_PASSWORD_KEYSTORE
+keyPassword=GANTI_PASSWORD_KEY
+keyAlias=upload
+storeFile=/path/absolut/ke/nurani-upload-keystore.jks

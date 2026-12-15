@@ -1,0 +1,5 @@
+{
+  "status": "DATA BELUM DIISI",
+  "note": "Diisi dan diperiksa manusia (ustadz/pemeriksa) sebelum rilis. Setiap entri wajib memiliki kolom 'source' (rujukan kitab/hadits) dan 'reviewed_by' (nama pemeriksa).",
+  "items": []
+}

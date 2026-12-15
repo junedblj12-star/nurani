@@ -1,0 +1,841 @@
+{
+  "@@locale": "id",
+  "appTitle": "Nurani",
+  "@appTitle": {
+    "description": "Nama aplikasi utama."
+  },
+  "navHome": "Beranda",
+  "@navHome": {
+    "description": "Label tab navigasi bawah untuk Beranda."
+  },
+  "navQuran": "Quran",
+  "@navQuran": {
+    "description": "Label tab navigasi bawah untuk Al-Quran."
+  },
+  "navPrayer": "Sholat",
+  "@navPrayer": {
+    "description": "Label tab navigasi bawah untuk Jadwal Sholat."
+  },
+  "navTahlil": "Tahlil",
+  "@navTahlil": {
+    "description": "Label tab navigasi bawah untuk Tahlil."
+  },
+  "navDoa": "Doa",
+  "@navDoa": {
+    "description": "Label tab navigasi bawah untuk Doa."
+  },
+  "homeTitle": "Beranda",
+  "quranTitle": "Al-Quran",
+  "prayerTitle": "Jadwal Sholat",
+  "qiblaTitle": "Arah Kiblat",
+  "tahlilTitle": "Tahlil",
+  "doaTitle": "Doa Harian",
+  "settingsTitle": "Pengaturan",
+  "openSettingsTooltip": "Buka Pengaturan",
+  "homePlaceholderMessage": "Ringkasan hari ini akan hadir pada milestone berikutnya.",
+  "quranPlaceholderMessage": "Daftar surah, juz, dan layar baca Al-Quran akan dimuat dari data resmi pada milestone berikutnya.",
+  "prayerPlaceholderMessage": "Jadwal sholat standar Kemenag RI akan hadir pada milestone berikutnya.",
+  "qiblaPlaceholderMessage": "Kompas arah kiblat akan hadir pada milestone berikutnya.",
+  "tahlilPlaceholderMessage": "Bacaan tahlil akan dimuat dari file data terverifikasi pada milestone berikutnya.",
+  "doaPlaceholderMessage": "Kumpulan doa harian akan dimuat dari file data terverifikasi pada milestone berikutnya.",
+  "settingsPlaceholderMessage": "Pengaturan tambahan akan dilengkapi pada milestone berikutnya.",
+  "themeSectionTitle": "Tema tampilan",
+  "themeSystem": "Ikut sistem",
+  "themeLight": "Terang",
+  "themeDark": "Gelap",
+  "quranTabSurah": "Surah",
+  "quranTabJuz": "Juz",
+  "revelationMakkiyah": "Makkiyah",
+  "revelationMadaniyah": "Madaniyah",
+  "ayahCountLabel": "{count} ayat",
+  "@ayahCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "surahMetaSummary": "{revelation} · {count} ayat",
+  "@surahMetaSummary": {
+    "placeholders": {
+      "revelation": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "juzLabel": "Juz {number}",
+  "@juzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "juzStartLabel": "Mulai {surah} ayat {ayah}",
+  "@juzStartLabel": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "juzRangeLabel": "{startSurah} {startAyah} – {endSurah} {endAyah}",
+  "@juzRangeLabel": {
+    "placeholders": {
+      "startSurah": {
+        "type": "String"
+      },
+      "startAyah": {
+        "type": "int"
+      },
+      "endSurah": {
+        "type": "String"
+      },
+      "endAyah": {
+        "type": "int"
+      }
+    }
+  },
+  "fontSettingsTooltip": "Atur ukuran huruf",
+  "jumpToAyahTooltip": "Lompat ke ayat",
+  "jumpToAyahTitle": "Lompat ke ayat",
+  "selectSurahLabel": "Pilih surah",
+  "ayahNumberLabel": "Nomor ayat",
+  "ayahRangeHint": "1 sampai {max}",
+  "@ayahRangeHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "jumpAction": "Buka",
+  "cancelAction": "Batal",
+  "jumpErrorEmpty": "Masukkan nomor ayat terlebih dahulu.",
+  "jumpErrorInvalid": "Nomor ayat harus berupa angka bulat.",
+  "jumpErrorOutOfRange": "Nomor ayat harus antara 1 sampai {max}.",
+  "@jumpErrorOutOfRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "previousSurahAction": "Surah sebelumnya",
+  "nextSurahAction": "Surah berikutnya",
+  "sajdaBadge": "Sajdah",
+  "ayahReferenceLabel": "QS. {surah}:{ayah}",
+  "@ayahReferenceLabel": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahPageJuzLabel": "Juz {juz} · Hal. {page}",
+  "@ayahPageJuzLabel": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "copyAyahAction": "Salin ayat",
+  "shareAyahAction": "Bagikan teks",
+  "addBookmarkAction": "Tandai bookmark",
+  "removeBookmarkAction": "Hapus bookmark",
+  "reportTextIssueAction": "Laporkan kesalahan teks",
+  "ayahCopiedSnackbar": "Ayat disalin ke papan klip",
+  "bookmarkAddedSnackbar": "Ayat ditandai ke bookmark",
+  "bookmarkRemovedSnackbar": "Bookmark ayat dihapus",
+  "reportCopiedSnackbar": "Rujukan laporan disalin untuk dikirim ke pengembang",
+  "readingSettingsTitle": "Tampilan baca",
+  "arabicFontSizeLabel": "Ukuran huruf Arab",
+  "translationFontSizeLabel": "Ukuran huruf terjemahan",
+  "fontLevelLabel": "Tingkat {level} dari 5",
+  "@fontLevelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "showTransliterationLabel": "Transliterasi Latin",
+  "showTransliterationHint": "Tampil otomatis bila data transliterasi tersedia.",
+  "lastReadLabel": "Terakhir dibaca",
+  "continueReadingSubtitle": "{surah} · Ayat {ayah}",
+  "@continueReadingSubtitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingDataMessage": "Memuat data Al-Quran...",
+  "loadErrorMessage": "Gagal memuat data Al-Quran.",
+  "retryAction": "Coba lagi",
+  "surahNotFoundMessage": "Surah tidak ditemukan.",
+  "quranTabBookmark": "Bookmark",
+  "searchQuranHint": "Cari terjemahan, surah, atau Arab...",
+  "clearSearchTooltip": "Hapus pencarian",
+  "searchResultsCount": "{total} hasil ditemukan",
+  "@searchResultsCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "searchResultsTruncatedCount": "Menampilkan {shown} dari {total} hasil",
+  "@searchResultsTruncatedCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNoResultsTitle": "Tidak ada hasil ditemukan",
+  "searchNoResultsMessage": "Coba kata lain dari terjemahan Indonesia, nama surah, atau teks Arab tanpa harakat.",
+  "bookmarksEmptyTitle": "Belum ada bookmark",
+  "bookmarksEmptyMessage": "Tekan lama pada ayat saat membaca untuk menandainya agar mudah dibuka lagi.",
+  "undoAction": "Batal",
+  "deleteAction": "Hapus",
+  "bookmarkDeletedSnackbar": "Bookmark {surah}:{ayah} dihapus",
+  "@bookmarkDeletedSnackbar": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "continueReadingTitle": "Lanjut baca",
+  "continueReadingAction": "Lanjutkan",
+  "prayerImsak": "Imsak",
+  "prayerSubuh": "Subuh",
+  "prayerTerbit": "Terbit",
+  "prayerDhuha": "Dhuha",
+  "prayerDzuhur": "Dzuhur",
+  "prayerAshar": "Ashar",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsya": "Isya",
+  "nextPrayerLabel": "Sholat berikutnya",
+  "nextPrayerBadge": "Berikutnya",
+  "countdownHoursMinutes": "Dalam {hours} jam {minutes} menit",
+  "@countdownHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownMinutesOnly": "Dalam {minutes} menit",
+  "@countdownMinutesOnly": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownLessThanMinute": "Kurang dari 1 menit lagi",
+  "shortcutsSectionTitle": "Pintasan",
+  "shortcutQuran": "Al-Quran",
+  "shortcutPrayer": "Jadwal Sholat",
+  "shortcutQibla": "Kiblat",
+  "shortcutTahlil": "Tahlil",
+  "shortcutDoa": "Doa",
+  "locationRationaleTitle": "Atur lokasi jadwal sholat",
+  "locationRationaleMessage": "Lokasi hanya dipakai di perangkat untuk menghitung jadwal sholat dan arah kiblat, tidak dikirim ke mana pun.",
+  "useGpsLocationAction": "Gunakan GPS",
+  "updateLocationAction": "Perbarui lokasi",
+  "chooseCityManualAction": "Pilih kota manual",
+  "searchCityHint": "Cari kota atau provinsi...",
+  "locationUpdatedSnackbar": "Lokasi diperbarui ke {city}",
+  "@locationUpdatedSnackbar": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDeniedMessage": "Izin lokasi tidak diberikan. Anda tetap bisa memilih kota manual secara offline.",
+  "locationDisabledMessage": "GPS perangkat tidak aktif. Aktifkan GPS atau pilih kota manual.",
+  "locationErrorMessage": "Gagal membaca lokasi GPS. Silakan pilih kota manual.",
+  "monthlyScheduleAction": "Jadwal bulanan",
+  "monthlyScheduleTitle": "Jadwal Sholat Bulanan",
+  "manualCorrectionAction": "Koreksi manual",
+  "manualCorrectionTitle": "Koreksi Jadwal Sholat",
+  "madhabAsharLabel": "Madzhab waktu Ashar",
+  "madhabSyafii": "Syafi'i (Bawaan)",
+  "madhabHanafi": "Hanafi",
+  "minuteCorrectionSectionLabel": "Penyesuaian per waktu (-10 s.d. +10 menit)",
+  "minuteOffsetValue": "{offset} mnt",
+  "@minuteOffsetValue": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "resetKemenagDefaultAction": "Kembalikan ke bawaan Kemenag",
+  "kemenagStandardCaption": "Standar Kemenag RI · Subuh -20°, Isya -18° · Ihtiyath +2 mnt",
+  "manualAdjustmentActiveNote": "Koreksi manual aktif",
+  "prayerSettingsSectionTitle": "Sholat & Kalender",
+  "activeLocationSettingLabel": "Lokasi aktif",
+  "hijriCorrectionLabel": "Koreksi tanggal Hijriah",
+  "hijriCorrectionHint": "Geser -2 sampai +2 hari bila berbeda dengan kalender resmi.",
+  "hijriOffsetDays": "{offset} hari",
+  "@hijriOffsetDays": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "dateColumnLabel": "Tgl",
+  "todayAction": "Hari ini",
+  "previousMonthTooltip": "Bulan sebelumnya",
+  "nextMonthTooltip": "Bulan berikutnya",
+  "decreaseMinuteTooltip": "Kurangi 1 menit",
+  "increaseMinuteTooltip": "Tambah 1 menit",
+  "gpsBadgeLabel": "GPS",
+  "manualCityBadgeLabel": "Manual",
+  "prayerReminderSettingsTitle": "Pengingat & Adzan",
+  "prayerReminderTooltip": "Atur pengingat sholat",
+  "notificationModeOff": "Mati",
+  "notificationModeSilent": "Senyap",
+  "notificationModeDefault": "Bunyi biasa",
+  "notificationModeAdzan": "Suara adzan",
+  "notificationModeAdzanSubuhNote": "Subuh memakai suara adzan Subuh tersendiri bila tersedia.",
+  "adzanAudioNotBundledNote": "Rekaman suara adzan belum diisi; sementara memakai bunyi notifikasi bawaan.",
+  "leadTimeSectionLabel": "Pengingat sebelum waktu sholat",
+  "leadTimeOnTime": "Tepat waktu",
+  "leadTimeMinutesBefore": "{minutes} mnt sebelumnya",
+  "@leadTimeMinutesBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "testNotificationAction": "Tes notifikasi (10 detik)",
+  "testNotificationScheduledSnackbar": "Tes notifikasi akan berbunyi 10 detik dari sekarang.",
+  "notificationPermissionRationaleTitle": "Izinkan notifikasi pengingat sholat",
+  "notificationPermissionRationaleMessage": "Nurani membutuhkan izin notifikasi agar pengingat dan suara adzan dapat berbunyi saat waktu sholat tiba.",
+  "allowNotificationAction": "Izinkan notifikasi",
+  "notificationDeniedBannerTitle": "Izin notifikasi belum aktif",
+  "notificationDeniedBannerMessage": "Aktifkan izin notifikasi di pengaturan sistem agar pengingat sholat bisa muncul.",
+  "openSystemSettingsAction": "Buka Pengaturan",
+  "exactAlarmWarningTitle": "Alarm tepat waktu belum diizinkan",
+  "exactAlarmWarningMessage": "Notifikasi memakai alarm tidak-tepat dan bisa sedikit terlambat saat HP tidur. Izinkan alarm tepat waktu di pengaturan sistem.",
+  "allowExactAlarmAction": "Izinkan alarm tepat waktu",
+  "batteryOptimizationGuideTitle": "Notifikasi telat di HP Xiaomi/Oppo/Vivo/Samsung?",
+  "batteryOptimizationGuideBody": "Beberapa HP membatasi alarm saat layar mati. Buka Pengaturan HP → Aplikasi → Nurani → Baterai → pilih \"Tidak dibatasi\" (Unrestricted) dan aktifkan \"Mulai otomatis\" (Auto-start) bila tersedia.",
+  "batteryOptimizationGuideAction": "Panduan optimasi baterai",
+  "closeAction": "Tutup",
+  "prayerReminderSummaryActive": "Aktif · {minutes} mnt sebelum waktu",
+  "@prayerReminderSummaryActive": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerReminderSummaryOnTime": "Aktif · tepat waktu",
+  "prayerReminderSummaryOff": "Semua pengingat mati",
+  "bellIconTooltip": "Atur pengingat {prayer}",
+  "@bellIconTooltip": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadhanTitle": "Ramadhan",
+  "shortcutRamadhan": "Ramadhan",
+  "ramadhanHomeBannerTitle": "Menu Khusus Ramadhan {year} H",
+  "@ramadhanHomeBannerTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadhanHomeCountdownDays": "{days} hari lagi menuju Ramadhan · Imsakiyah & Pengingat",
+  "@ramadhanHomeCountdownDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadhanHomeActiveDaySubtitle": "Hari ke-{day} Ramadhan · Buka {maghrib} {tz}",
+  "@ramadhanHomeActiveDaySubtitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "maghrib": {
+        "type": "String"
+      },
+      "tz": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadhanTabImsakiyah": "Imsakiyah",
+  "ramadhanTabReminders": "Sahur & Buka",
+  "ramadhanTabGuides": "Niat & Doa",
+  "ramadhanCountdownToImsak": "Menuju Imsak",
+  "ramadhanCountdownToIftar": "Menuju Buka Puasa (Maghrib)",
+  "ramadhanCountdownToTomorrowImsak": "Menuju Imsak esok hari",
+  "ramadhanDaysRemainingBadge": "{days} hari menuju 1 Ramadhan {year} H",
+  "@ramadhanDaysRemainingBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadhanActiveDayBadge": "Hari ke-{day} Ramadhan {year} H",
+  "@ramadhanActiveDayBadge": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadhanDayColumnLabel": "Ram.",
+  "ramadhanDateColumnLabel": "Tanggal",
+  "ramadhanIftarColumnLabel": "Buka",
+  "ramadhanImsakiyahCaption": "Jadwal Imsakiyah 1–30 Ramadhan {year} H · {city} ({tz}) · Standar Kemenag RI",
+  "@ramadhanImsakiyahCaption": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      },
+      "tz": {
+        "type": "String"
+      }
+    }
+  },
+  "sahurReminderTitle": "Pengingat Sahur",
+  "sahurReminderSubtitle": "Bunyikan pengingat sebelum waktu Imsak.",
+  "sahurMinutesBeforeLabel": "{minutes} mnt sebelum Imsak",
+  "@sahurMinutesBeforeLabel": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "iftarReminderTitle": "Pengingat Berbuka Puasa",
+  "iftarReminderSubtitle": "Bunyikan pengingat saat atau menjelang Maghrib.",
+  "iftarOnTimeLabel": "Tepat waktu Maghrib",
+  "iftarMinutesBeforeLabel": "{minutes} mnt sebelum Maghrib",
+  "@iftarMinutesBeforeLabel": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ramadhanReminderNote": "Pengingat Sahur & Berbuka dijadwalkan lokal 7 hari ke depan dan otomatis diperbarui saat lokasi atau zona waktu berubah.",
+  "ramadhanDoaEmptyTitle": "DATA BELUM DIISI",
+  "ramadhanDoaEmptyMessage": "Teks niat puasa, doa berbuka, dan doa Ramadhan hanya dimuat dari file assets/data/ramadhan_doa.json yang sudah diperiksa manusia (wajib mencantumkan sumber hadits/kitab dan nama pemeriksa).",
+  "doaSourceLabel": "Sumber: {source}",
+  "@doaSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "doaReviewedByLabel": "Diperiksa oleh: {reviewer}",
+  "@doaReviewedByLabel": {
+    "placeholders": {
+      "reviewer": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaBearingLabel": "{degrees}° dari Utara sejati",
+  "@qiblaBearingLabel": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistanceLabel": "Jarak ke Ka'bah ± {km} km",
+  "@qiblaDistanceLabel": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaAlignedLabel": "Menghadap arah Kiblat",
+  "qiblaTurnRightLabel": "Putar {degrees}° ke kanan",
+  "@qiblaTurnRightLabel": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaTurnLeftLabel": "Putar {degrees}° ke kiri",
+  "@qiblaTurnLeftLabel": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaWaitingSensorLabel": "Membaca sensor kompas...",
+  "qiblaAccuracyHigh": "Akurasi sensor tinggi",
+  "qiblaAccuracyMedium": "Akurasi sensor sedang",
+  "qiblaAccuracyLow": "Akurasi sensor rendah — kalibrasi disarankan",
+  "qiblaAccuracyUnknown": "Status akurasi belum terbaca",
+  "qiblaCalibrationTitle": "Kalibrasi kompas",
+  "qiblaCalibrationHint": "Gerakkan HP membentuk angka 8 di udara beberapa kali dan jauhkan dari benda logam atau magnet.",
+  "qiblaCalibrationTooltip": "Petunjuk kalibrasi kompas",
+  "qiblaNoSensorTitle": "Sensor kompas tidak tersedia",
+  "qiblaNoSensorMessage": "Perangkat ini tidak memiliki sensor magnetometer. Gunakan sudut {degrees}° ({cardinal}) dari arah Utara sejati sebagai panduan arah kiblat.",
+  "@qiblaNoSensorMessage": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      },
+      "cardinal": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaChangeLocationTooltip": "Ubah lokasi",
+  "cardinalNorth": "Utara",
+  "cardinalNorthEast": "Timur Laut",
+  "cardinalEast": "Timur",
+  "cardinalSouthEast": "Tenggara",
+  "cardinalSouth": "Selatan",
+  "cardinalSouthWest": "Barat Daya",
+  "cardinalWest": "Barat",
+  "cardinalNorthWest": "Barat Laut",
+  "compassNorthShort": "U",
+  "compassEastShort": "T",
+  "compassSouthShort": "S",
+  "compassWestShort": "B",
+  "tahlilTocTooltip": "Daftar isi tahlil",
+  "tahlilTocTitle": "Daftar Isi Tahlil",
+  "tahlilGroupModeLabel": "Mode baca bersama",
+  "tahlilGroupModeActiveHint": "Huruf Arab ekstra besar aktif · layar tetap menyala",
+  "tahlilAlmarhumLabel": "Nama almarhum/almarhumah (opsional)",
+  "tahlilAlmarhumHint": "Contoh: Fulan bin Fulan — hanya disimpan lokal",
+  "tahlilRepeatBadge": "{count}×",
+  "@tahlilRepeatBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tahlilEmptyTitle": "DATA BELUM DIISI",
+  "tahlilEmptyMessage": "Susunan bacaan tahlil hanya dimuat dari assets/data/tahlil.json yang sudah disusun dan diperiksa manusia (wajib kolom source & reviewed_by). Ayat Al-Quran di dalamnya diambil otomatis dari quran.db.",
+  "doaTabCategories": "Kategori",
+  "doaTabFavorites": "Favorit",
+  "doaSearchHint": "Cari judul atau arti doa...",
+  "doaAllCategoriesChip": "Semua kategori",
+  "doaCategoryItemCount": "{count} doa",
+  "@doaCategoryItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "doaEmptyTitle": "DATA BELUM DIISI",
+  "doaEmptyMessage": "Teks doa harian (termasuk Doa Ziarah Kubur) hanya dimuat dari assets/data/doa.json yang sudah diperiksa manusia. Entri tanpa source atau reviewed_by ditolak otomatis.",
+  "doaCategoryEmptyMessage": "Belum ada entri terverifikasi di kategori {category}. Tambahkan lewat assets/data/doa.json dengan kolom source dan reviewed_by.",
+  "@doaCategoryEmptyMessage": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "doaFavoritesEmptyTitle": "Belum ada doa favorit",
+  "doaFavoritesEmptyMessage": "Tekan ikon bintang pada doa untuk menyimpannya di daftar Favorit.",
+  "doaSearchNoResults": "Tidak ada doa yang cocok dengan kata kunci tersebut.",
+  "doaFavoriteAddedSnackbar": "Doa ditambahkan ke Favorit",
+  "doaFavoriteRemovedSnackbar": "Doa dihapus dari Favorit",
+  "doaCopiedSnackbar": "Doa beserta sumbernya disalin ke papan klip",
+  "doaToggleFavoriteTooltip": "Tandai favorit",
+  "settingsPreviewTitle": "Pratinjau ukuran huruf",
+  "settingsDataSectionTitle": "Data lokal",
+  "clearBookmarksTitle": "Hapus semua bookmark",
+  "clearBookmarksSubtitle": "Menghapus seluruh tanda ayat Al-Quran di perangkat.",
+  "clearFavoriteDoasTitle": "Hapus semua favorit doa",
+  "clearFavoriteDoasSubtitle": "Menghapus seluruh daftar doa favorit di perangkat.",
+  "clearAudioDownloadsTitle": "Hapus semua unduhan audio",
+  "clearAudioDownloadsSubtitle": "Menghapus seluruh file murottal yang tersimpan offline.",
+  "confirmClearTitle": "Konfirmasi hapus data",
+  "confirmClearBookmarksMessage": "Semua bookmark ayat akan dihapus permanen dari perangkat ini. Lanjutkan?",
+  "confirmClearFavoriteDoasMessage": "Semua doa favorit akan dihapus dari perangkat ini. Lanjutkan?",
+  "confirmClearAudioMessage": "Semua file unduhan audio murottal akan dihapus dari perangkat ini. Lanjutkan?",
+  "bookmarksClearedSnackbar": "Semua bookmark telah dihapus",
+  "favoriteDoasClearedSnackbar": "Semua favorit doa telah dihapus",
+  "audioDownloadsClearedSnackbar": "Semua unduhan audio telah dihapus",
+  "settingsAboutSectionTitle": "Tentang aplikasi",
+  "aboutVersionLabel": "Versi aplikasi",
+  "aboutSourcesTitle": "Sumber data & lisensi",
+  "aboutSourceQuran": "Teks Al-Quran: Tanzil Project (tanzil.net) — CC BY 3.0",
+  "aboutSourceTranslation": "Terjemahan: Kementerian Agama RI (id.indonesian via tanzil.net)",
+  "aboutSourceFont": "Font Al-Quran: Amiri Quran (SIL Open Font License 1.1)",
+  "aboutTashihTitle": "Keterangan tashih LPMQ",
+  "aboutTashihValue": "Belum bertanda tashih — pengajuan Surat Tanda Tashih LPMQ Kemenag RI disiapkan sebelum rilis publik.",
+  "aboutContactTitle": "Kontak pengembang",
+  "aboutContactValue": "hubungi pengembang melalui halaman rilis aplikasi Nurani",
+  "aboutPrivacyTitle": "Kebijakan privasi",
+  "aboutPrivacySummary": "Tanpa login, tanpa iklan, tanpa pelacak pihak ketiga. Lokasi hanya dipakai di perangkat untuk menghitung jadwal sholat dan arah kiblat, tidak pernah dikirim ke server mana pun.",
+  "viewFullPrivacyAction": "Baca selengkapnya",
+  "onboardingSkipAction": "Lewati",
+  "onboardingNextAction": "Lanjut",
+  "onboardingStartAction": "Mulai pakai Nurani",
+  "onboardingStepCounter": "Langkah {step} dari {total}",
+  "@onboardingStepCounter": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "Selamat datang di Nurani",
+  "onboardingWelcomeBody": "Al-Quran 30 juz, jadwal sholat standar Kemenag RI, arah kiblat, tahlil, dan doa harian — jalan offline, gratis, tanpa iklan, dan tanpa login.",
+  "onboardingLocationTitle": "Jadwal sholat akurat di kota Anda",
+  "onboardingLocationBody": "Lokasi hanya dipakai di perangkat ini untuk menghitung jadwal sholat dan arah kiblat, tidak pernah dikirim ke server mana pun. Anda juga bisa memilih kota manual.",
+  "onboardingLocationAction": "Pilih kota sekarang",
+  "onboardingNotificationTitle": "Pengingat sholat & adzan",
+  "onboardingNotificationBody": "Aktifkan pengingat per waktu sholat sesuai kebutuhan Anda. Izin notifikasi hanya diminta ketika Anda mengaktifkannya.",
+  "onboardingNotificationAction": "Atur pengingat sekarang",
+  "privacyPolicyPageTitle": "Kebijakan Privasi",
+  "privacyPolicySubtitle": "Komitmen privasi aplikasi Nurani — offline-first tanpa pelacak.",
+  "privacySectionNoTrackingTitle": "Tanpa akun, tanpa iklan, tanpa pelacak",
+  "privacySectionNoTrackingBody": "Nurani tidak memerlukan pendaftaran atau login, tidak menampilkan iklan, dan tidak memasang SDK analytics atau pelacak pihak ketiga.",
+  "privacySectionLocationTitle": "Penggunaan lokasi",
+  "privacySectionLocationBody": "Izin lokasi perkiraan (ACCESS_COARSE_LOCATION) hanya dipakai secara lokal di perangkat Anda untuk menghitung jadwal sholat dan sudut arah kiblat. Koordinat tidak pernah dikirim ke server mana pun. Anda selalu dapat memilih kota secara manual.",
+  "privacySectionLocalDataTitle": "Penyimpanan data lokal",
+  "privacySectionLocalDataBody": "Bookmark ayat, posisi terakhir dibaca, favorit doa, nama almarhum tahlil, dan preferensi tampilan disimpan sepenuhnya di penyimpanan lokal perangkat dan dapat dihapus kapan saja melalui Pengaturan > Data lokal.",
+  "privacySectionPermissionsTitle": "Izin Android yang digunakan",
+  "privacySectionPermissionsBody": "• Lokasi perkiraan (opsional): menghitung jadwal sholat dan kiblat secara offline.\n• Notifikasi & alarm terjadwal (opsional): membunyikan pengingat sholat tepat waktu.\n• Jalankan saat boot: menjadwalkan ulang pengingat setelah perangkat dimulai ulang.",
+  "privacySectionPublicUrlTitle": "Halaman kebijakan privasi publik",
+  "privacySectionPublicUrlBody": "Versi halaman web statis tersedia di berkas docs/privacy.html pada repositori rilis GitHub Nurani.",
+  "semanticNextPrayerCard": "Waktu sholat berikutnya {prayer} pukul {time}, {countdown}",
+  "@semanticNextPrayerCard": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "countdown": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticQiblaCompass": "Kompas kiblat. Sudut kiblat {degrees} derajat arah {cardinal} dari Utara sejati.",
+  "@semanticQiblaCompass": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      },
+      "cardinal": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticSurahItem": "Surah {number}, {name}, {revelation}, {ayahCount} ayat",
+  "@semanticSurahItem": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "revelation": {
+        "type": "String"
+      },
+      "ayahCount": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticAyahItem": "Surah {surah} ayat {ayah}",
+  "@semanticAyahItem": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticShortcutCard": "Pintasan {title}",
+  "@semanticShortcutCard": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "audioSettingsSectionTitle": "Audio Murottal",
+  "audioSelectQariTitle": "Qari murottal",
+  "audioWifiOnlyTitle": "Unduh hanya lewat Wi-Fi",
+  "audioWifiOnlySubtitle": "Mencegah unduhan surah memakai paket data seluler.",
+  "audioManageDownloadsTitle": "Kelola unduhan audio",
+  "audioManageDownloadsSubtitle": "Lihat ukuran penyimpanan, hapus per surah atau semua.",
+  "audioDownloadsEmptyTitle": "Belum ada surah yang diunduh",
+  "audioDownloadsEmptyMessage": "Buka sebuah surah di Al-Quran lalu tekan ikon unduh agar bisa diputar penuh tanpa internet.",
+  "audioTotalStorageLabel": "Total penyimpanan terpakai: {size}",
+  "@audioTotalStorageLabel": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "audioDeleteAllAction": "Hapus semua",
+  "audioDeleteSurahTooltip": "Hapus unduhan surah",
+  "audioSurahDownloadedLabel": "Tersimpan offline · {ayahs} ayat · {size}",
+  "@audioSurahDownloadedLabel": {
+    "placeholders": {
+      "ayahs": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "audioPlayFromAyahAction": "Putar mulai ayat ini",
+  "audioPlaySurahTooltip": "Putar murottal surah",
+  "audioDownloadSurahTooltip": "Unduh murottal surah untuk offline",
+  "audioCancelDownloadTooltip": "Batalkan unduhan surah",
+  "audioDownloadedBadge": "Offline siap",
+  "audioDownloadProgressLabel": "Mengunduh {done}/{total} ayat...",
+  "@audioDownloadProgressLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "audioDownloadSuccessSnackbar": "Surah {surah} selesai diunduh untuk diputar offline",
+  "@audioDownloadSuccessSnackbar": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "audioDownloadCancelledSnackbar": "Unduhan audio dibatalkan",
+  "audioErrorOfflineNotDownloaded": "Tidak ada koneksi internet dan surah ini belum diunduh. Unduh surah saat online untuk memutar offline.",
+  "audioErrorBackendNotConfigured": "Server audio Quran Foundation belum dikonfigurasi pada build ini. Pasang URL Cloudflare Worker terlebih dahulu.",
+  "audioErrorWifiRequired": "Unduhan ditahan karena opsi \"Unduh hanya lewat Wi-Fi\" sedang aktif.",
+  "audioErrorPlaybackFailed": "Gagal memutar audio murottal. Periksa koneksi lalu coba lagi.",
+  "audioPlayTooltip": "Putar",
+  "audioPauseTooltip": "Jeda",
+  "audioStopTooltip": "Hentikan pemutar",
+  "audioPrevAyahTooltip": "Ayat sebelumnya",
+  "audioNextAyahTooltip": "Ayat berikutnya",
+  "audioRepeatTooltip": "Atur ulangan hafalan",
+  "audioRepeatSheetTitle": "Mode Ulang Hafalan",
+  "audioRepeatPerAyahLabel": "Ulang tiap ayat",
+  "audioRepeatCountChip": "{count}×",
+  "@audioRepeatCountChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "audioRepeatRangeLabel": "Ulang rentang ayat (opsional)",
+  "audioRepeatStartLabel": "Dari ayat",
+  "audioRepeatEndLabel": "Sampai ayat",
+  "audioRepeatApplyAction": "Terapkan",
+  "audioRepeatClearRangeAction": "Hapus rentang",
+  "audioRepeatRangeActiveBadge": "Rentang {start}–{end}",
+  "@audioRepeatRangeActiveBadge": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "audioOfflineModeBadge": "Offline",
+  "audioNowPlayingLabel": "{surah} · Ayat {ayah}/{total}",
+  "@audioNowPlayingLabel": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutSourceAudio": "Audio murottal: Quran Foundation (quran.com) · Qari: {qari}",
+  "@aboutSourceAudio": {
+    "placeholders": {
+      "qari": {
+        "type": "String"
+      }
+    }
+  }
+}

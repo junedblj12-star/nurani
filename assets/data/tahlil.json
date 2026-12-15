@@ -1,0 +1,5 @@
+{
+  "status": "DATA BELUM DIISI",
+  "note": "Disusun dan diperiksa manusia (mis. dari master mushaf Surah Yasin dan Tahlil LPMQ atau buku Yasin-Tahlil bertanda tashih). Ayat-ayat Al-Quran WAJIB dirujuk lewat 'quran_refs' ({surah, start_ayah, end_ayah}) agar diambil otomatis dari quran.db, bukan diketik ulang. Setiap bagian wajib memiliki kolom 'source' dan 'reviewed_by'. Gunakan placeholder '{almarhum}' di bagian hadiah untuk menyisipkan nama almarhum/almarhumah secara lokal.",
+  "sections": []
+}

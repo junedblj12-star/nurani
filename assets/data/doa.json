@@ -1,0 +1,19 @@
+{
+  "status": "DATA BELUM DIISI",
+  "note": "Disusun dan diperiksa manusia dari kitab rujukan (Hisnul Muslim, Al-Adzkar, kitab ziarah kubur, dsb.). Setiap entri doa WAJIB memiliki kolom 'source' (rujukan kitab/hadits/QS) dan 'reviewed_by' (nama pemeriksa). Build otomatis gagal bila ada entri tanpa kedua kolom tersebut. Doa dari Al-Quran dapat memakai 'quran_refs' agar teks Arab & terjemahannya diambil langsung dari quran.db.",
+  "categories": [
+    {"id": "pagi_petang", "name": "Pagi & Petang", "icon": "wb_twilight"},
+    {"id": "tidur", "name": "Sebelum & Sesudah Tidur", "icon": "bedtime"},
+    {"id": "makan_minum", "name": "Makan & Minum", "icon": "restaurant"},
+    {"id": "rumah", "name": "Keluar & Masuk Rumah", "icon": "home"},
+    {"id": "masjid", "name": "Masjid", "icon": "mosque"},
+    {"id": "wudhu", "name": "Wudhu", "icon": "water_drop"},
+    {"id": "bepergian", "name": "Bepergian", "icon": "directions_car"},
+    {"id": "setelah_sholat", "name": "Setelah Sholat", "icon": "schedule"},
+    {"id": "orang_tua", "name": "Untuk Orang Tua", "icon": "favorite"},
+    {"id": "kesembuhan", "name": "Kesembuhan", "icon": "healing"},
+    {"id": "ziarah_kubur", "name": "Ziarah Kubur", "icon": "park"},
+    {"id": "quran", "name": "Doa dari Al-Quran", "icon": "menu_book"}
+  ],
+  "items": []
+}

@@ -1,0 +1,147 @@
+name: CI & Rilis APK Nurani (GitHub Releases)
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Opsional: nama tag rilis (mis. v1.0.0) untuk mempublikasikan GitHub Release'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  ci-and-build-apk:
+    name: Uji CI & Bangun APK Rilis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositori
+        uses: actions/checkout@v4
+
+      - name: Pasang JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Pasang Node.js 20 (untuk tes backend Worker)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pasang Flutter stable terbaru
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Unduh dependency Flutter
+        run: flutter pub get
+
+      - name: Jalankan CI lokal penuh (checksum, JSON, Worker, analyze, test)
+        run: ./tool/ci_local.sh
+
+      - name: Siapkan signing keystore dari GitHub Secrets (bila tersedia)
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.NURANI_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.NURANI_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.NURANI_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NURANI_KEY_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_PASS" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "${RUNNER_TEMP}/nurani-release.jks"
+            cat <<EOF > android/key.properties
+          storePassword=${KEYSTORE_PASS}
+          keyPassword=${KEY_PASS}
+          keyAlias=${KEY_ALIAS}
+          storeFile=${RUNNER_TEMP}/nurani-release.jks
+          EOF
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "[OK] Keystore rilis aktif dari GitHub Secrets."
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GitHub Secrets keystore belum diisi; APK akan memakai tanda tangan debug lokal (disarankan pasang keystore rilis agar pembaruan versi tidak perlu uninstall)."
+          fi
+
+      - name: Bangun APK rilis per-ABI (ukuran ringkas) & universal
+        env:
+          BACKEND_URL: ${{ vars.NURANI_AUDIO_BACKEND_URL }}
+        run: |
+          DART_DEFINES=""
+          if [ -n "$BACKEND_URL" ]; then
+            DART_DEFINES="--dart-define=NURANI_AUDIO_BACKEND_URL=${BACKEND_URL}"
+          fi
+
+          flutter build apk --release --split-per-abi $DART_DEFINES
+          flutter build apk --release $DART_DEFINES
+
+      - name: Verifikasi ukuran APK (< 30 MB) & tidak ada secret bocor
+        run: |
+          ARM64_APK="build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+          SIZE_BYTES=$(stat -c%s "$ARM64_APK")
+          SIZE_MB=$(awk "BEGIN {printf \"%.2f\", $SIZE_BYTES / (1024*1024)}")
+          echo "Ukuran APK arm64-v8a: ${SIZE_MB} MB (${SIZE_BYTES} bytes)"
+          if [ "$SIZE_BYTES" -ge 31457280 ]; then
+            echo "::error::Ukuran APK arm64-v8a melebihi batas PRD 30 MB!"
+            exit 1
+          fi
+
+          if strings "$ARM64_APK" | grep -q "QF_CLIENT_SECRET"; then
+            echo "::error::Ditemukan string QF_CLIENT_SECRET di dalam APK!"
+            exit 1
+          fi
+
+      - name: Kemas file APK & SHA256SUMS.txt
+        id: package
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${{ inputs.release_tag }}" ]; then
+            VERSION="${{ inputs.release_tag }}"
+          fi
+          SAFE_VER="${VERSION//\//-}"
+          mkdir -p dist
+
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/nurani-${SAFE_VER}-arm64-v8a.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "dist/nurani-${SAFE_VER}-armeabi-v7a.apk"
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk "dist/nurani-${SAFE_VER}-x86_64.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/nurani-${SAFE_VER}-universal.apk"
+
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+          echo "tag=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Unggah artifact APK (untuk unduh dari tab Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nurani-apk-${{ steps.package.outputs.tag }}
+          path: dist/*
+          retention-days: 30
+
+      - name: Publikasikan GitHub Release otomatis saat push tag v*
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.package.outputs.tag }}
+          name: Nurani ${{ steps.package.outputs.tag }}
+          generate_release_notes: true
+          body: |
+            ## Unduh APK Nurani (${{ steps.package.outputs.tag }})
+
+            - **Disarankan untuk mayoritas HP Android modern (64-bit):** `nurani-${{ steps.package.outputs.tag }}-arm64-v8a.apk`
+            - **Untuk HP Android 32-bit lama:** `nurani-${{ steps.package.outputs.tag }}-armeabi-v7a.apk`
+            - **Jika ragu arsitektur HP:** `nurani-${{ steps.package.outputs.tag }}-universal.apk`
+            - Verifikasi integritas file menggunakan `SHA256SUMS.txt`.
+
+            > Aplikasi offline-first, gratis, tanpa iklan, tanpa login, dan tanpa pelacak.
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
