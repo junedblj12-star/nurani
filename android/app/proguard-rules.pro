@@ -8,6 +8,9 @@
 -keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 
+# Flutter deferred components (Play Core opsional, tidak digunakan Nurani)
+-dontwarn com.google.android.play.core.**
+
 # flutter_local_notifications (Gson serialization untuk jadwal notifikasi & boot receiver)
 -keep class com.dexterous.** { *; }
 -keep class com.google.gson.** { *; }
