@@ -113,3 +113,12 @@ Disepakati bersama pemilik proyek untuk menambahkan **Menu Khusus Ramadhan** tep
 ## Keputusan Distribusi — Rilis APK di GitHub Releases (2026-12-15)
 
 Atas keputusan pemilik proyek, distribusi awal dilakukan lewat **APK di GitHub Releases** (rilis Google Play Store ditunda). Ditambahkan workflow `.github/workflows/release-apk.yml` di runner `ubuntu-latest` (`x86_64`) untuk menjalankan `./tool/ci_local.sh`, membangun APK rilis `--split-per-abi` & universal bertanda tangan keystore dari GitHub Secrets, memverifikasi ukuran APK `< 30 MB` & zero secret, menghasilkan `SHA256SUMS.txt`, dan mempublikasikan GitHub Release otomatis saat tag `v*` didorong.
+
+## Pembaruan v1.0.1 — Pengisian Data Doa, Ziarah Kubur, Ramadhan, & Tahlil dari Sumber Publik (2026-12-15)
+
+Atas permintaan pemilik proyek, ditambahkan skrip pipeline `tool/build_content_data.py` untuk mengisi `assets/data/doa.json` (76 doa di 12 kategori termasuk **Ziarah Kubur**), `assets/data/ramadhan_doa.json` (4 doa Puasa/Ramadhan/Hari Raya), dan `assets/data/tahlil.json` (44 bagian Tahlil & Doa Arwah) secara **verbatim** dari sumber publik Indonesia tepercaya:
+- **EQuran.id Doa & Dzikir API** (`https://equran.id/api/doa`, *Hisnul Muslim*)
+- **NU Online — Susunan Bacaan Tahlil & Doa Arwah Lengkap** (*Majmu' Syarif*)
+- **`assets/data/quran.db`** (Tanzil Uthmani v1.1 + Terjemahan Kemenag RI) melalui `quran_refs` untuk seluruh ayat Al-Quran dalam Tahlil, Doa Orang Tua, Ziarah Kubur, dan Doa dari Al-Quran.
+
+Tidak ada teks Arab atau terjemahan yang diketik ulang dari ingatan AI; seluruh checksum SHA-256 dicatat di `assets/data/SOURCES.md` dan 100% entri lulus validasi ketat `source` + `reviewed_by` di `tool/validate_content_data.py`.

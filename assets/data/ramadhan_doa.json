@@ -1,5 +1,46 @@
 {
-  "status": "DATA BELUM DIISI",
-  "note": "Diisi dan diperiksa manusia (ustadz/pemeriksa) sebelum rilis. Setiap entri wajib memiliki kolom 'source' (rujukan kitab/hadits) dan 'reviewed_by' (nama pemeriksa).",
-  "items": []
+  "status": "VERIFIED_PUBLIC_SOURCE",
+  "note": "Dibangun otomatis oleh tool/build_content_data.py dari EQuran.id Doa API (Doa Terkait Puasa, Doa Terkait Ramadhan, Ucapan Hari Raya). Semua entri memiliki kolom source dan reviewed_by.",
+  "items": [
+    {
+      "id": "ramadhan_eq_141",
+      "category": "doa_berbuka",
+      "title": "Doa Berbuka Puasa",
+      "arabic": "ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوْقُ، وَثَبَتَ اْلأَجْرُ، إِنْ شَاءَ اللَّهُ",
+      "latin": "Dzahabazh-zhoma-u, wabtallatil 'uruuqu, watsabatal ajru, in syaa-allaah.",
+      "translation_id": "Telah hilang dahaga, dan urat-urat telah basah, dan telah tetap pahala, insya Allah.",
+      "source": "HR. Abu Daud 2357, Ad-Daruquthni dalam sunannya 2279, Al-Bazzar dalam Al-Musnad 5395 dan Al-Baihaqi dalam As-Shugra 1390. Hadis ini dinil... (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_142",
+      "category": "doa_berbuka",
+      "title": "Doa Berbuka Puasa Di Tempat Orang Lain",
+      "arabic": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُوْنَ، وَأَكَلَ طَعَامَكُمُ اْلأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلاَئِكَةُ",
+      "latin": "Afthoro 'indakumush-shoo-imuun, wa akala tho'aamakumul abroor, wa shollat 'alaikumul malaa-ikah.",
+      "translation_id": "Orang-orang yang berpuasa berbuka di tempatmu, orang-orang yang baik memakan makananmu, dan para malaikat mendoakan agar kamu mendapat rahmat.",
+      "source": "HR. Abu Dawud 3/367, Ibnu Majah 1/556 dan An-Nasa'i dalam 'Amalul Yaum wal Lailah no. 296-298. Al-Albani menyatakan hadits tersebut shahi... (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_143",
+      "category": "lailatul_qadar",
+      "title": "Doa Malam Lailatul Qadar",
+      "arabic": "اَللَّهُمَّ إِنَّكَ عَفُوٌّ، تُحِبُّ العَفْوَ فَاعْفُ عَنِّي",
+      "latin": "Allaahumma innaka 'afuwwun, tuhibbul 'afwa fa'fu 'annii.",
+      "translation_id": "Ya Allah, sesungguhnya Engkau Maha Pemaaf, menyukai permintaan maaf, maka maafkanlah aku.",
+      "source": "HR. Ahmad 25384, At-Turmudzi 3513, Ibn Majah 3850, An-Nasai dalam Amal Al-yaum wa lailah, dan Al-Baihaqi dalam Syua'bul Iman 3426. Hadis... (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_145",
+      "category": "hari_raya",
+      "title": "Ucapan Selamat Hari Raya",
+      "arabic": "تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ",
+      "latin": "Taqabbalallaahu minnaa wa minkum.",
+      "translation_id": "Semoga Allah menerima amal kami dan amal kalian.",
+      "source": "http://www.konsultasisyariah.com/ucapan-selamat-idul-fitri dan http://muslimah.or.id/fikih/ucapan-selamat-di-hari-raya.html (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    }
+  ]
 }

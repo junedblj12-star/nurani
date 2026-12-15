@@ -35,6 +35,7 @@ Future<TahlilDataset> parseAndResolveTahlilJson({
   final status = (decoded['status'] as String?) ?? 'DATA BELUM DIISI';
   final rawSections = (decoded['sections'] as List<dynamic>?) ?? const [];
 
+  final surahCache = <int, List<Ayah>>{};
   final sections = <TahlilSection>[];
   for (var i = 0; i < rawSections.length; i++) {
     final map = rawSections[i] as Map<String, dynamic>;
@@ -53,7 +54,8 @@ Future<TahlilDataset> parseAndResolveTahlilJson({
 
     final resolvedAyahs = <Ayah>[];
     for (final ref in refs) {
-      final surahAyahs = await quranRepository.getAyahsBySurah(ref.surahId);
+      final surahAyahs = surahCache[ref.surahId] ??=
+          await quranRepository.getAyahsBySurah(ref.surahId);
       for (final ayah in surahAyahs) {
         if (ayah.ayahNumber >= ref.startAyah &&
             ayah.ayahNumber <= ref.endAyah) {

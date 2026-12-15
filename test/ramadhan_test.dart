@@ -169,11 +169,16 @@ void main() {
 
     test('validator ramadhan_doa.json menolak entri tanpa source atau reviewed_by',
         () {
-      // File bawaan valid (status DATA BELUM DIISI, array kosong)
+      // File bawaan valid (terisi dari sumber publik EQuran.id dengan source & reviewed_by)
       final bundled = parseAndValidateRamadhanDoaJson(
         File('assets/data/ramadhan_doa.json').readAsStringSync(),
       );
-      expect(bundled.isEmpty, isTrue);
+      expect(bundled.isEmpty, isFalse);
+      expect(bundled.items.any((e) => e.title == 'Doa Berbuka Puasa'), isTrue);
+      expect(
+        bundled.items.any((e) => e.title == 'Doa Malam Lailatul Qadar'),
+        isTrue,
+      );
 
       // Tolak entri tanpa source
       expect(
@@ -278,10 +283,10 @@ void main() {
           contains('"sahurEnabled":true'),
         );
 
-        // Tab 3: Niat & Doa menampilkan DATA BELUM DIISI
+        // Tab 3: Niat & Doa menampilkan doa Ramadhan terverifikasi
         await tester.tap(find.text('Niat & Doa'));
         await tester.pumpAndSettle();
-        expect(find.text('DATA BELUM DIISI'), findsOneWidget);
+        expect(find.text('Doa Berbuka Puasa'), findsOneWidget);
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(Duration.zero);

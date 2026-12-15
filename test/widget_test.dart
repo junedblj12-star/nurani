@@ -9,7 +9,12 @@ import 'package:nurani/app/theme.dart';
 import 'package:nurani/core/db/database_providers.dart';
 import 'package:nurani/core/db/quran_database.dart';
 import 'package:nurani/core/db/user_database.dart';
+import 'package:nurani/features/doa/data/doa_repository.dart';
+import 'package:nurani/features/doa/presentation/doa_providers.dart';
+import 'package:nurani/features/quran/data/quran_repository.dart';
 import 'package:nurani/features/settings/presentation/theme_mode_provider.dart';
+import 'package:nurani/features/tahlil/data/tahlil_repository.dart';
+import 'package:nurani/features/tahlil/presentation/tahlil_providers.dart';
 
 void main() {
   late QuranDatabase quranDb;
@@ -28,11 +33,27 @@ void main() {
   group('M0 Fondasi — Navigasi 5 tab & l10n Indonesia', () {
     testWidgets('membuka Beranda dan berpindah ke semua 5 tab dengan lancar',
         (tester) async {
+      final quranRepo = QuranRepository(quranDb);
+      final tahlilData = await tester.runAsync(
+        () => parseAndResolveTahlilJson(
+          rawJson: File('assets/data/tahlil.json').readAsStringSync(),
+          quranRepository: quranRepo,
+        ),
+      );
+      final doaData = await tester.runAsync(
+        () => parseAndResolveDoaJson(
+          rawJson: File('assets/data/doa.json').readAsStringSync(),
+          quranRepository: quranRepo,
+        ),
+      );
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
             quranDatabaseProvider.overrideWith((ref) async => quranDb),
             userDatabaseProvider.overrideWith((ref) async => userDb),
+            tahlilDatasetProvider.overrideWith((ref) async => tahlilData!),
+            doaDatasetProvider.overrideWith((ref) async => doaData!),
           ],
           child: const NuraniApp(),
         ),
@@ -58,12 +79,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Jadwal Sholat'), findsWidgets);
 
-      // Pindah ke tab Tahlil (kini menampilkan layar M7 T-01)
+      // Pindah ke tab Tahlil (kini menampilkan layar M7 T-01 berisi 44 bagian tahlil)
       await tester.tap(find.text('Tahlil'));
       await tester.pumpAndSettle();
       expect(find.text('Tahlil'), findsWidgets);
       expect(find.text('Mode baca bersama'), findsOneWidget);
-      expect(find.text('DATA BELUM DIISI'), findsOneWidget);
+      expect(find.text('Pengantar Al-Fatihah'), findsOneWidget);
 
       // Pindah ke tab Doa (kini menampilkan layar M7 D-01 + Ziarah Kubur)
       await tester.tap(find.text('Doa'));

@@ -329,7 +329,12 @@ void main() {
       for (var ayah = 1; ayah <= 7; ayah++) {
         expect(container.read(audioPlayerControllerProvider).currentAyah, ayah);
         engine.emitTrackCompleted();
-        await Future<void>.delayed(const Duration(milliseconds: 10));
+        for (var tick = 0; tick < 50; tick++) {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          final cur = container.read(audioPlayerControllerProvider);
+          if (ayah == 7 && cur.status == AudioPlaybackStatus.idle) break;
+          if (ayah < 7 && cur.currentAyah == ayah + 1 && cur.isPlaying) break;
+        }
       }
 
       // Selesai sampai akhir Al-Fatihah -> berhenti bersih & manifest hanya diambil sekali

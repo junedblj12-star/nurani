@@ -102,28 +102,47 @@ void main() {
   });
 
   group('Validasi ketat tahlil.json & doa.json (wajib source & reviewed_by)', () {
-    test('aset tahlil.json dan doa.json valid dengan kategori Ziarah Kubur', () async {
+    test('aset tahlil.json dan doa.json valid, terisi lengkap, termasuk kategori Ziarah Kubur', () async {
       final tahlilRaw = await File('assets/data/tahlil.json').readAsString();
       final tahlilDataset = await parseAndResolveTahlilJson(
         rawJson: tahlilRaw,
         quranRepository: quranRepo,
       );
-      expect(tahlilDataset.status, 'DATA BELUM DIISI');
-      expect(tahlilDataset.sections, isEmpty);
+      expect(tahlilDataset.status, 'VERIFIED_PUBLIC_SOURCE');
+      expect(tahlilDataset.sections.length, 44);
+      // Bagian Al-Ikhlas di tahlil memuat 4 ayat langsung dari quran.db
+      final ikhlasSection = tahlilDataset.sections.firstWhere(
+        (s) => s.id == 'tahlil_03',
+      );
+      expect(ikhlasSection.resolvedAyahs.length, 4);
+      expect(ikhlasSection.repeatCount, 3);
 
       final doaRaw = await File('assets/data/doa.json').readAsString();
       final doaDataset = await parseAndResolveDoaJson(
         rawJson: doaRaw,
         quranRepository: quranRepo,
       );
-      expect(doaDataset.status, 'DATA BELUM DIISI');
+      expect(doaDataset.status, 'VERIFIED_PUBLIC_SOURCE');
       expect(doaDataset.categories.length, 12);
+      expect(doaDataset.items.length, greaterThanOrEqualTo(70));
       expect(
         doaDataset.categories.any(
           (c) => c.id == 'ziarah_kubur' && c.name == 'Ziarah Kubur',
         ),
         isTrue,
       );
+      expect(
+        doaDataset.items.any(
+          (d) => d.categoryId == 'ziarah_kubur' && d.title == 'Doa Ziarah Kubur',
+        ),
+        isTrue,
+      );
+      // Setiap kategori memiliki minimal 3 doa
+      for (final cat in doaDataset.categories) {
+        final count =
+            doaDataset.items.where((d) => d.categoryId == cat.id).length;
+        expect(count, greaterThanOrEqualTo(3), reason: 'Kategori ${cat.id} terisi');
+      }
     });
 
     test('TahlilRepository menolak entri tanpa source atau reviewed_by', () async {

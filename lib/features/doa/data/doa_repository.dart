@@ -41,6 +41,7 @@ Future<DoaDataset> parseAndResolveDoaJson({
       .map((c) => DoaCategory.fromJson(c as Map<String, dynamic>))
       .toList(growable: false);
 
+  final surahCache = <int, List<Ayah>>{};
   final items = <DoaEntry>[];
   for (var i = 0; i < rawItems.length; i++) {
     final map = rawItems[i] as Map<String, dynamic>;
@@ -59,7 +60,8 @@ Future<DoaDataset> parseAndResolveDoaJson({
 
     final resolvedAyahs = <Ayah>[];
     for (final ref in refs) {
-      final surahAyahs = await quranRepository.getAyahsBySurah(ref.surahId);
+      final surahAyahs = surahCache[ref.surahId] ??=
+          await quranRepository.getAyahsBySurah(ref.surahId);
       for (final ayah in surahAyahs) {
         if (ayah.ayahNumber >= ref.startAyah &&
             ayah.ayahNumber <= ref.endAyah) {
