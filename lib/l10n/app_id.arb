@@ -4,6 +4,10 @@
   "@appTitle": {
     "description": "Nama aplikasi utama."
   },
+  "launchTagline": "Al-Quran · Sholat · Tahlil · Doa",
+  "@launchTagline": {
+    "description": "Subjudul singkat pada animasi pembuka aplikasi."
+  },
   "navHome": "Beranda",
   "@navHome": {
     "description": "Label tab navigasi bawah untuk Beranda."

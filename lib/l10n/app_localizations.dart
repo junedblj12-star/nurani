@@ -100,6 +100,12 @@ abstract class AppLocalizations {
   /// **'Nurani'**
   String get appTitle;
 
+  /// Subjudul singkat pada animasi pembuka aplikasi.
+  ///
+  /// In id, this message translates to:
+  /// **'Al-Quran · Sholat · Tahlil · Doa'**
+  String get launchTagline;
+
   /// Label tab navigasi bawah untuk Beranda.
   ///
   /// In id, this message translates to:

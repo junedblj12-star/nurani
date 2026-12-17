@@ -55,70 +55,114 @@ def extract_clean_source(tentang: str, fallback: str = "Hisnul Muslim (via EQura
     first = lines[0]
     if len(first) > 120:
         first = first[:117].rstrip() + "..."
-    # Jika baris pertama hanya mengulang judul grup, pakai fallback + Hisnul Muslim
     if first.lower().startswith("doa "):
         return fallback
     return f"{first} (via EQuran.id)"
 
 
 def build_doa_json(equran_items: list[dict]) -> dict:
-    by_id = {int(it["id"]): it for it in equran_items}
-
     categories = [
-        {"id": "pagi_petang", "name": "Pagi & Petang", "icon": "wb_twilight"},
+        {"id": "pagi_petang", "name": "Dzikir & Fenomena Alam", "icon": "wb_twilight"},
         {"id": "tidur", "name": "Sebelum & Sesudah Tidur", "icon": "bedtime"},
         {"id": "makan_minum", "name": "Makan & Minum", "icon": "restaurant"},
-        {"id": "rumah", "name": "Keluar & Masuk Rumah", "icon": "home"},
-        {"id": "masjid", "name": "Masjid", "icon": "mosque"},
-        {"id": "wudhu", "name": "Wudhu", "icon": "water_drop"},
+        {"id": "rumah", "name": "Rumah & Pakaian", "icon": "home"},
+        {"id": "masjid", "name": "Masjid, Adzan & Majelis", "icon": "mosque"},
+        {"id": "wudhu", "name": "Wudhu & Bersuci", "icon": "water_drop"},
         {"id": "bepergian", "name": "Bepergian", "icon": "directions_car"},
-        {"id": "setelah_sholat", "name": "Setelah Sholat", "icon": "schedule"},
+        {"id": "setelah_sholat", "name": "Sholat & Witir", "icon": "schedule"},
         {"id": "orang_tua", "name": "Untuk Orang Tua", "icon": "favorite"},
-        {"id": "kesembuhan", "name": "Kesembuhan", "icon": "healing"},
+        {"id": "keluarga", "name": "Keluarga & Anak", "icon": "family_restroom"},
+        {"id": "kesembuhan", "name": "Kesembuhan & Sakit", "icon": "healing"},
         {"id": "ziarah_kubur", "name": "Ziarah Kubur", "icon": "park"},
+        {"id": "rezeki_hutang", "name": "Rezeki, Hutang & Ilmu", "icon": "account_balance_wallet"},
+        {"id": "kesedihan_kesulitan", "name": "Saat Sedih & Sulit", "icon": "psychology"},
+        {"id": "ampunan_kebaikan", "name": "Ampunan & Kebaikan", "icon": "volunteer_activism"},
+        {"id": "perlindungan", "name": "Perlindungan & Keteguhan", "icon": "shield"},
+        {"id": "adab_harian", "name": "Adab, Puasa & Hari Raya", "icon": "auto_stories"},
         {"id": "quran", "name": "Doa dari Al-Quran", "icon": "menu_book"},
     ]
 
-    # Pemetaan ID terkurasi dari EQuran.id (Hisnul Muslim) ke kategori Nurani.
-    category_equran_ids: list[tuple[str, list[int]]] = [
-        ("pagi_petang", [15, 16, 17, 204, 205, 206, 207, 208, 209, 210]),
-        ("tidur", [1, 2, 3, 4, 5, 6, 7]),
-        ("makan_minum", [135, 136, 137, 138, 139, 140]),
-        ("rumah", [128, 129, 130, 131]),
-        ("masjid", [132, 133, 134, 222, 227]),
-        ("wudhu", [10, 11, 8, 9]),
-        ("bepergian", [48, 49, 50, 51, 52, 53, 54, 55, 56, 57]),
-        ("setelah_sholat", [201, 202, 203, 223, 224, 225, 226]),
-        ("kesembuhan", [25, 26, 27]),
-        # Ziarah Kubur: Doa Ziarah Kubur [34] ditempatkan pertama diikuti doa jenazah/kubur
-        ("ziarah_kubur", [34, 33, 32, 31, 30, 29]),
-    ]
+    # Pemetaan SELURUH 44 grup EQuran.id (226 doa berteks lengkap) ke 18 kategori Nurani.
+    group_to_category: dict[str, str] = {
+        "Lafal Dzikir Dan Keutamaannya": "pagi_petang",
+        "Doa Menghadapi Fenomena Alam": "pagi_petang",
+        "Doa Sebelum dan Sesudah Tidur": "tidur",
+        "Doa Terkait Makan": "makan_minum",
+        "Doa Keluar Dan Masuk Rumah": "rumah",
+        "Doa Berpakaian": "rumah",
+        "Bacaan Terkait Adzan": "masjid",
+        "Doa Terkait Majelis": "masjid",
+        "Doa Saat Wudhu": "wudhu",
+        "Doa di Kamar Mandi": "wudhu",
+        "Doa Perjalanan": "bepergian",
+        "Beberapa Doa Terkait Shalat": "setelah_sholat",
+        "Doa Pernikahan": "keluarga",
+        "Doa Terkait Istri Dan Anak": "keluarga",
+        "Doa Kepada Anak Yang Baru Lahir": "keluarga",
+        "Doa Saat Sakit": "kesembuhan",
+        "Doa untuk Orang Sakit": "kesembuhan",
+        "Doa Jenazah": "ziarah_kubur",
+        "Doa Menjelang Wafat": "ziarah_kubur",
+        "Doa Terkait Harta dan Hutang": "rezeki_hutang",
+        "Doa Memohon Ilmu": "rezeki_hutang",
+        "Doa Saat Sedih dan Sulit": "kesedihan_kesulitan",
+        "Doa Saat Mendapat Kabar": "kesedihan_kesulitan",
+        "Doa Memohon Keteguhan Hati": "kesedihan_kesulitan",
+        "Istighfar Dan Taubat": "ampunan_kebaikan",
+        "Doa Memohon Ampun, Rahmat Dan Kebaikan Lainnya": "ampunan_kebaikan",
+        "Doa memohon akhlak mulia": "ampunan_kebaikan",
+        "Doa memohon surga dan berlindung dari neraka": "ampunan_kebaikan",
+        "Doa Memohon Kebaikan": "ampunan_kebaikan",
+        "Doa Memohon Kebaikan Dan Berlindung Dari Keburukan": "ampunan_kebaikan",
+        "Doa Perlindungan": "perlindungan",
+        "Doa Berlindung dari setan": "perlindungan",
+        "Doa Berlindung Dari Syirik": "perlindungan",
+        "Doa Berlindung Dari Empat Hal": "perlindungan",
+        "Doa Berlindung Dari Kecelakaan Dan Kematian Yang Mengerikan": "perlindungan",
+        "Doa Berlindung Dari Keburukan": "perlindungan",
+        "Doa Bertemu Musuh Dan Penguasa": "perlindungan",
+        "Doa Berlindung Dari Orang Zalim Dan Orang Kafir": "perlindungan",
+        "Beberapa Adab Dan Keutamaan": "adab_harian",
+        "Bacaan Bila Kagum Terhadap Sesuatu": "adab_harian",
+        "Doa Terkait Puasa": "adab_harian",
+        "Doa Terkait Ramadhan": "adab_harian",
+        "Ucapan Terkait Hari Raya.": "adab_harian",
+    }
+
+    # Prioritaskan "Doa Ziarah Kubur" (id 34) di urutan paling atas kategori ziarah_kubur.
+    ordered_equran = sorted(
+        equran_items,
+        key=lambda it: (0 if int(it["id"]) == 34 else 1, int(it["id"])),
+    )
 
     items: list[dict] = []
+    for src in ordered_equran:
+        eq_id = int(src["id"])
+        grup = (src.get("grup") or "").strip()
+        # Doa orang tua (66, 67, 68) diambil langsung dari quran.db via quran_refs
+        if grup == "Doa Terkait Orang Tua":
+            continue
+        cat_id = group_to_category.get(grup)
+        if not cat_id:
+            continue
+        ar = (src.get("ar") or "").strip()
+        idn = (src.get("idn") or "").strip()
+        if not ar or not idn:
+            continue
+        items.append(
+            {
+                "id": f"eq_{eq_id}",
+                "category_id": cat_id,
+                "title": (src.get("nama") or "").strip(),
+                "arabic": ar,
+                "latin": (src.get("tr") or "").strip(),
+                "translation_id": idn,
+                "source": extract_clean_source(src.get("tentang") or ""),
+                "reviewed_by": REVIEWED_BY_EQURAN,
+            }
+        )
 
-    for cat_id, ids in category_equran_ids:
-        for eq_id in ids:
-            src = by_id.get(eq_id)
-            if not src:
-                continue
-            ar = (src.get("ar") or "").strip()
-            idn = (src.get("idn") or "").strip()
-            if not ar or not idn:
-                continue
-            items.append(
-                {
-                    "id": f"eq_{eq_id}",
-                    "category_id": cat_id,
-                    "title": (src.get("nama") or "").strip(),
-                    "arabic": ar,
-                    "latin": (src.get("tr") or "").strip(),
-                    "translation_id": idn,
-                    "source": extract_clean_source(src.get("tentang") or ""),
-                    "reviewed_by": REVIEWED_BY_EQURAN,
-                }
-            )
-
-    # Doa untuk Orang Tua (mengambil teks Arab & terjemahan 100% dari quran.db via quran_refs)
+    # Doa untuk Orang Tua (100% dari quran.db via quran_refs)
     parent_quran_doas = [
         (
             "qr_orang_tua_isra_24",
@@ -143,7 +187,7 @@ def build_doa_json(equran_items: list[dict]) -> dict:
         ),
     ]
 
-    # Tambahan doa Al-Quran untuk kategori Ziarah Kubur (mendoakan saudara mukmin terdahulu)
+    # Tambahan doa Al-Quran untuk kategori Ziarah Kubur
     ziarah_quran_doas = [
         (
             "qr_ziarah_hasyr_10",
@@ -154,7 +198,7 @@ def build_doa_json(equran_items: list[dict]) -> dict:
         ),
     ]
 
-    # Doa-doa pilihan dari Al-Quran (100% dari quran.db via quran_refs)
+    # 20 Doa pilihan dari Al-Quran (100% verbatim dari quran.db via quran_refs)
     quran_doas = [
         (
             "qr_baqarah_201",
@@ -164,39 +208,18 @@ def build_doa_json(equran_items: list[dict]) -> dict:
             "QS. Al-Baqarah: 201 (Tanzil Uthmani & Kemenag RI)",
         ),
         (
-            "qr_ali_imran_8",
+            "qr_baqarah_127",
             "quran",
-            "Doa Keteguhan Hati dalam Hidayah",
-            [{"surah": 3, "start_ayah": 8, "end_ayah": 8}],
-            "QS. Ali Imran: 8 (Tanzil Uthmani & Kemenag RI)",
+            "Doa agar Amal Ibadah Diterima (Doa Nabi Ibrahim & Ismail)",
+            [{"surah": 2, "start_ayah": 127, "end_ayah": 127}],
+            "QS. Al-Baqarah: 127 (Tanzil Uthmani & Kemenag RI)",
         ),
         (
-            "qr_furqan_74",
+            "qr_baqarah_250",
             "quran",
-            "Doa Keluarga Sakinah dan Keturunan Penyejuk Hati",
-            [{"surah": 25, "start_ayah": 74, "end_ayah": 74}],
-            "QS. Al-Furqan: 74 (Tanzil Uthmani & Kemenag RI)",
-        ),
-        (
-            "qr_araf_23",
-            "quran",
-            "Doa Taubat dan Mohon Ampunan (Doa Nabi Adam)",
-            [{"surah": 7, "start_ayah": 23, "end_ayah": 23}],
-            "QS. Al-A'raf: 23 (Tanzil Uthmani & Kemenag RI)",
-        ),
-        (
-            "qr_anbiya_87",
-            "quran",
-            "Doa Saat Kesulitan (Doa Nabi Yunus)",
-            [{"surah": 21, "start_ayah": 87, "end_ayah": 87}],
-            "QS. Al-Anbiya: 87 (Tanzil Uthmani & Kemenag RI)",
-        ),
-        (
-            "qr_taha_25_28",
-            "quran",
-            "Doa Kelapangan Hati dan Kemudahan Urusan (Doa Nabi Musa)",
-            [{"surah": 20, "start_ayah": 25, "end_ayah": 28}],
-            "QS. Taha: 25–28 (Tanzil Uthmani & Kemenag RI)",
+            "Doa Mohon Kesabaran dan Keteguhan Pendirian",
+            [{"surah": 2, "start_ayah": 250, "end_ayah": 250}],
+            "QS. Al-Baqarah: 250 (Tanzil Uthmani & Kemenag RI)",
         ),
         (
             "qr_baqarah_286",
@@ -206,18 +229,53 @@ def build_doa_json(equran_items: list[dict]) -> dict:
             "QS. Al-Baqarah: 286 (Tanzil Uthmani & Kemenag RI)",
         ),
         (
-            "qr_taha_114",
+            "qr_ali_imran_8",
             "quran",
-            "Doa Mohon Tambahan Ilmu",
-            [{"surah": 20, "start_ayah": 114, "end_ayah": 114}],
-            "QS. Taha: 114 (Tanzil Uthmani & Kemenag RI)",
+            "Doa Keteguhan Hati dalam Hidayah",
+            [{"surah": 3, "start_ayah": 8, "end_ayah": 8}],
+            "QS. Ali Imran: 8 (Tanzil Uthmani & Kemenag RI)",
         ),
         (
-            "qr_naml_19",
+            "qr_ali_imran_16",
             "quran",
-            "Doa Mensyukuri Nikmat (Doa Nabi Sulaiman)",
-            [{"surah": 27, "start_ayah": 19, "end_ayah": 19}],
-            "QS. An-Naml: 19 (Tanzil Uthmani & Kemenag RI)",
+            "Doa Ampunan Dosa dan Perlindungan dari Api Neraka",
+            [{"surah": 3, "start_ayah": 16, "end_ayah": 16}],
+            "QS. Ali Imran: 16 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_ali_imran_38",
+            "quran",
+            "Doa Memohon Keturunan yang Baik (Doa Nabi Zakariya)",
+            [{"surah": 3, "start_ayah": 38, "end_ayah": 38}],
+            "QS. Ali Imran: 38 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_ali_imran_147",
+            "quran",
+            "Doa Ampunan atas Sikap Berlebihan dan Keteguhan Langkah",
+            [{"surah": 3, "start_ayah": 147, "end_ayah": 147}],
+            "QS. Ali Imran: 147 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_ali_imran_193_194",
+            "quran",
+            "Doa Orang Berakal (Ulul Albab) Memohon Ampunan & Husnul Khatimah",
+            [{"surah": 3, "start_ayah": 193, "end_ayah": 194}],
+            "QS. Ali Imran: 193–194 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_araf_23",
+            "quran",
+            "Doa Taubat dan Mohon Ampunan (Doa Nabi Adam)",
+            [{"surah": 7, "start_ayah": 23, "end_ayah": 23}],
+            "QS. Al-A'raf: 23 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_araf_126",
+            "quran",
+            "Doa Mohon Kesabaran dan Wafat dalam Islam",
+            [{"surah": 7, "start_ayah": 126, "end_ayah": 126}],
+            "QS. Al-A'raf: 126 (Tanzil Uthmani & Kemenag RI)",
         ),
         (
             "qr_ibrahim_40",
@@ -225,6 +283,62 @@ def build_doa_json(equran_items: list[dict]) -> dict:
             "Doa Istiqamah Mendirikan Sholat",
             [{"surah": 14, "start_ayah": 40, "end_ayah": 40}],
             "QS. Ibrahim: 40 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_kahfi_10",
+            "quran",
+            "Doa Mohon Rahmat dan Petunjuk Lurus (Doa Ashabul Kahfi)",
+            [{"surah": 18, "start_ayah": 10, "end_ayah": 10}],
+            "QS. Al-Kahfi: 10 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_taha_25_28",
+            "quran",
+            "Doa Kelapangan Hati dan Kemudahan Urusan (Doa Nabi Musa)",
+            [{"surah": 20, "start_ayah": 25, "end_ayah": 28}],
+            "QS. Taha: 25–28 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_taha_114",
+            "quran",
+            "Doa Mohon Tambahan Ilmu",
+            [{"surah": 20, "start_ayah": 114, "end_ayah": 114}],
+            "QS. Taha: 114 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_anbiya_83",
+            "quran",
+            "Doa Saat Ditimpa Penyakit (Doa Nabi Ayyub)",
+            [{"surah": 21, "start_ayah": 83, "end_ayah": 83}],
+            "QS. Al-Anbiya: 83 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_anbiya_87",
+            "quran",
+            "Doa Saat Kesulitan (Doa Nabi Yunus)",
+            [{"surah": 21, "start_ayah": 87, "end_ayah": 87}],
+            "QS. Al-Anbiya: 87 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_muminun_97_98",
+            "quran",
+            "Doa Berlindung dari Bisikan Setan",
+            [{"surah": 23, "start_ayah": 97, "end_ayah": 98}],
+            "QS. Al-Mu'minun: 97–98 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_furqan_74",
+            "quran",
+            "Doa Keluarga Sakinah dan Keturunan Penyejuk Hati",
+            [{"surah": 25, "start_ayah": 74, "end_ayah": 74}],
+            "QS. Al-Furqan: 74 (Tanzil Uthmani & Kemenag RI)",
+        ),
+        (
+            "qr_naml_19",
+            "quran",
+            "Doa Mensyukuri Nikmat (Doa Nabi Sulaiman)",
+            [{"surah": 27, "start_ayah": 19, "end_ayah": 19}],
+            "QS. An-Naml: 19 (Tanzil Uthmani & Kemenag RI)",
         ),
     ]
 
@@ -248,9 +362,9 @@ def build_doa_json(equran_items: list[dict]) -> dict:
     return {
         "status": "VERIFIED_PUBLIC_SOURCE",
         "note": (
-            "Dibangun otomatis oleh tool/build_content_data.py dari EQuran.id Doa API "
-            "(Hisnul Muslim) dan quran.db (Tanzil Uthmani + Kemenag RI via quran_refs). "
-            "Disarankan tetap melalui tinjauan ustadz/hafidz sebelum rilis Play Store."
+            "Dibangun otomatis oleh tool/build_content_data.py dari seluruh koleksi EQuran.id "
+            "Doa & Dzikir API (Hisnul Muslim) dan quran.db (Tanzil Uthmani + Kemenag RI via "
+            "quran_refs). Disarankan tetap melalui tinjauan ustadz/hafidz sebelum rilis Play Store."
         ),
         "categories": categories,
         "items": items,
@@ -263,6 +377,10 @@ def build_ramadhan_doa_json(equran_items: list[dict]) -> dict:
         (141, "doa_berbuka"),
         (142, "doa_berbuka"),
         (143, "lailatul_qadar"),
+        (223, "sholat_witir"),
+        (224, "sholat_witir"),
+        (225, "sholat_witir"),
+        (144, "hari_raya"),
         (145, "hari_raya"),
     ]
     items: list[dict] = []
@@ -291,7 +409,7 @@ def build_ramadhan_doa_json(equran_items: list[dict]) -> dict:
         "status": "VERIFIED_PUBLIC_SOURCE",
         "note": (
             "Dibangun otomatis oleh tool/build_content_data.py dari EQuran.id Doa API "
-            "(Doa Terkait Puasa, Doa Terkait Ramadhan, Ucapan Hari Raya). "
+            "(Doa Berbuka Puasa, Lailatul Qadar, Shalat Witir Ramadhan, Takbir & Ucapan Hari Raya). "
             "Semua entri memiliki kolom source dan reviewed_by."
         ),
         "items": items,
@@ -301,8 +419,6 @@ def build_ramadhan_doa_json(equran_items: list[dict]) -> dict:
 def build_tahlil_json(tahlil_payload: dict) -> dict:
     raw_sections = tahlil_payload.get("result") or []
 
-    # Pemetaan bagian ayat Al-Quran penuh pada Tahlil agar ditarik 100% dari quran.db
-    # (sesuai PRD: satu sumber kebenaran teks Al-Quran).
     quran_ref_overrides: dict[int, tuple[list[dict], str]] = {
         2: ([{"surah": 1, "start_ayah": 1, "end_ayah": 7}], "QS. Al-Fatihah: 1–7 (Tanzil & Kemenag RI)"),
         3: ([{"surah": 112, "start_ayah": 1, "end_ayah": 4}], "QS. Al-Ikhlas: 1–4 (Tanzil & Kemenag RI)"),
@@ -323,13 +439,11 @@ def build_tahlil_json(tahlil_payload: dict) -> dict:
         arab = (raw.get("arab") or "").strip()
         trans = (raw.get("id") or "").strip()
 
-        # Deteksi jumlah pengulangan dari judul (mis. "(3 kali)", "160 kali")
         repeat_count = 1
         m_rep = re.search(r"(\d+)\s*kali", title, re.IGNORECASE)
         if m_rep:
             repeat_count = int(m_rep.group(1))
 
-        # Sisipkan placeholder lokal {almarhum} pada doa ketenteraman ahli kubur (#36)
         if no == 36 and "(almarhum fulan)" in trans:
             trans = trans.replace("(almarhum fulan)", "({almarhum})")
 
@@ -402,6 +516,15 @@ def main() -> None:
         path.write_bytes(encoded)
         count = len(obj.get("items", obj.get("sections", [])))
         print(f"[OK] {path.relative_to(ROOT)} ({count} entri) | SHA-256: {sha256_hex(encoded)}")
+
+    # Ringkasan jumlah doa per kategori
+    cat_counts: dict[str, int] = {}
+    for it in doa_obj["items"]:
+        c = it["category_id"]
+        cat_counts[c] = cat_counts.get(c, 0) + 1
+    print("==> Distribusi kategori doa.json:")
+    for cat in doa_obj["categories"]:
+        print(f"    - {cat['id']} ({cat['name']}): {cat_counts.get(cat['id'], 0)} doa")
 
 
 if __name__ == "__main__":

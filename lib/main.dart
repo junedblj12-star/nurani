@@ -13,6 +13,7 @@ Future<void> main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         enableFirstRunOnboardingProvider.overrideWithValue(true),
+        enableLaunchMotionProvider.overrideWithValue(true),
       ],
       child: const NuraniApp(),
     ),

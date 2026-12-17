@@ -1,6 +1,6 @@
 {
   "status": "VERIFIED_PUBLIC_SOURCE",
-  "note": "Dibangun otomatis oleh tool/build_content_data.py dari EQuran.id Doa API (Doa Terkait Puasa, Doa Terkait Ramadhan, Ucapan Hari Raya). Semua entri memiliki kolom source dan reviewed_by.",
+  "note": "Dibangun otomatis oleh tool/build_content_data.py dari EQuran.id Doa API (Doa Berbuka Puasa, Lailatul Qadar, Shalat Witir Ramadhan, Takbir & Ucapan Hari Raya). Semua entri memiliki kolom source dan reviewed_by.",
   "items": [
     {
       "id": "ramadhan_eq_141",
@@ -30,6 +30,46 @@
       "latin": "Allaahumma innaka 'afuwwun, tuhibbul 'afwa fa'fu 'annii.",
       "translation_id": "Ya Allah, sesungguhnya Engkau Maha Pemaaf, menyukai permintaan maaf, maka maafkanlah aku.",
       "source": "HR. Ahmad 25384, At-Turmudzi 3513, Ibn Majah 3850, An-Nasai dalam Amal Al-yaum wa lailah, dan Al-Baihaqi dalam Syua'bul Iman 3426. Hadis... (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_223",
+      "category": "sholat_witir",
+      "title": "Doa Qunut Witir",
+      "arabic": "اَللَّهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ، وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ، وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِيْ وَلاَ يُقْضَى عَلَيْكَ، وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ، (وَلاَ يَعِزُّ مَنْ عَادَيْتَ)، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+      "latin": "Allaahummah-dinii fiiman hadait, wa 'aafinii fiiman 'aafait, wa tawallanii fiiman tawallait, wa baarik lii fiimaa a'thoit, wa qinii syarro maa qodhoit, fa-innaka taqdhii wa laa yuqdhoo 'alaik, wa innahu laa yadzillu man waalait, (wa laa ya'izzu man 'aadait), tabaarokta robbanaa wa ta'aalait.",
+      "translation_id": "Ya Allah, berilah aku petunjuk sebagaimana orang yang telah Engkau beri petunjuk, berilah aku perlindungan (dari penyakit dan apa yang tidak disukai) sebagaimana orang yang telah Engkau lindungi, sayangilah aku sebagaimana orang yang telah Engkau sayangi. Berilah berkah pada apa yang Engkau berikan kepadaku, jauhkan aku dari kejelekan apa yang Engkau takdirkan, sesungguhnya Engkau yang menjatuhkan hukum, dan tidak ada orang yang memberikan hukuman kepadaMu. Sesungguhnya orang yang Engkau bela tidak akan terhina, (dan orang yang Engkau musuhi tidak akan mulia), Maha Suci Engkau, wahai Tuhan kami dan Maha Tinggi Engkau.",
+      "source": "HR. Empat penyusun kitab Sunan, Ahmad, Ad-Darimi, Al-Hakim dan Al-Baihaqi. Sedang doa yang ada di antara dua kurung, menurut riwayat Al-B... (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_224",
+      "category": "sholat_witir",
+      "title": "Doa Di Akhir Shalat Witir",
+      "arabic": "اَللَّهُمَّ إِنِّيْ أَعُوْذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوْبَتِكَ، وَأَعُوْذُ بِكَ مِنْكَ، لاَ أُحْصِيْ ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ",
+      "latin": "Allaahumma innii a'uudzu biridhooka min sakhothika, wa bimu'aafaatika min 'uquubatika, wa a'uudzu bika minka, laa uhshii tsanaa-an 'alaika, anta kamaa ats-naita 'alaa nafsik.",
+      "translation_id": "Ya Allah, sesungguhnya aku berlindung dengan keridhaan-Mu dari kemarahanMu, dan dengan keselamatanMu dari hukumanMu, dan aku berlindung kepadaMu dari siksaMu. Aku tidak mampu menghitung pujian dan sanjungan kepadaMu, Engkau adalah sebagaimana yang Engkau sanjungkan kepada diriMu sendiri.",
+      "source": "HR. An-Nasa'i 1747, Abu Daud 1427 dan Turmudzi 3566, dinilai shahih oleh Al-Albani. (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_225",
+      "category": "sholat_witir",
+      "title": "Bacaan Setelah Salam Shalat Witir",
+      "arabic": "(سُبْحَانَ الْمَلِكِ الْقُدُّوْسِ (3×) (رَبِّ الْمَلاَئِكَةِ وَالرُّوْحِ",
+      "latin": "Subhaanal malikil qudduus (3x), (robbil malaa-ikati war-ruuh).",
+      "translation_id": "Maha suci Allah, Raja Yang Maha suci (3x, dan yang ketiga, beliau membacanya dengan suara keras dan panjang, dan menambahkan) Tuhannya para malaikat dan Jibril.",
+      "source": "HR. An-Nasai 3/244, Ad-Daruquthni dan beberapa imam hadis yang lain. Sedang kalimat antara dua tanda kurung adalah tambahan menurut riway... (via EQuran.id)",
+      "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
+    },
+    {
+      "id": "ramadhan_eq_144",
+      "category": "hari_raya",
+      "title": "Lafal Takbir Hari Raya 1 (Dari Ibnu Mas'ud)",
+      "arabic": "اَللَّهُ أَكْبَرُ، اَللَّهُ أَكْبَرُ، (اَللَّهُ أَكْبَرُ،) لَا إِلَـٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اَللَّهُ أَكْبَرُ ولِلَّهِ الْحَمْدُ",
+      "latin": "Allaahu Akbar, Allaahu Akbar, (Allaahu Akbar,) Laa ilaaha illallaahu, wallaahu Akbar, Allaahu Akbar wa lillaahil hamd.",
+      "translation_id": "Diriwayatkan oleh Ibnu Abi Syaibah 2/168 dengan isnad yang shahih.\nKeterangan: Lafal \"Allaahu Akbar\" pada takbir Ibnu Mas'ud boleh dibaca 2x atau 3x. Semuanya diriwayatkan Ibnu Abi Syaibah dalam Al Mushannaf.\n\n\nSumber: http://muslim.or.id/fiqh-dan-muamalah/takbiran-hari-raya.html dan http://ibnuabbaskendari.wordpress.com/2010/11/16/takbir-idul-fitri-dan-idul-adha",
+      "source": "Hisnul Muslim (via EQuran.id)",
       "reviewed_by": "EQuran.id / Hisnul Muslim (perlu review ustadz sebelum rilis Play Store)"
     },
     {

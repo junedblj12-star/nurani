@@ -14,8 +14,8 @@ Sesuai PRD Nurani (bagian *Akurasi konten keagamaan*), sebelum rilis publik ke G
 | --- | --- | --- | --- | --- |
 | Al-Quran (30 juz, Tanzil Uthmani + Kemenag RI) | Belum diperiksa di HP fisik | `-` | `-` | 6.236 ayat tervalidasi otomatis & 0 glyph hilang di `AmiriQuran` |
 | Tahlil (`assets/data/tahlil.json`) | Terisi dari NU Online / Majmu' Syarif (44 bagian + `quran_refs`), belum review fisik | `-` | `-` | Dibangun otomatis oleh `tool/build_content_data.py` |
-| Doa Harian & Ziarah Kubur (`assets/data/doa.json`) | Terisi dari EQuran.id / Hisnul Muslim + `quran_refs` (76 doa, 12 kategori), belum review fisik | `-` | `-` | Dibangun otomatis oleh `tool/build_content_data.py` |
-| Doa Ramadhan (`assets/data/ramadhan_doa.json`) | Terisi dari EQuran.id (4 doa Puasa/Ramadhan/Hari Raya), belum review fisik | `-` | `-` | Dibangun otomatis oleh `tool/build_content_data.py` |
+| Doa Harian & Ziarah Kubur (`assets/data/doa.json`) | Terisi dari EQuran.id / Hisnul Muslim + `quran_refs` (247 doa, 18 kategori), belum review fisik | `-` | `-` | Dibangun otomatis oleh `tool/build_content_data.py` |
+| Doa Ramadhan (`assets/data/ramadhan_doa.json`) | Terisi dari EQuran.id (8 doa Puasa/Ramadhan/Witir/Hari Raya), belum review fisik | `-` | `-` | Dibangun otomatis oleh `tool/build_content_data.py` |
 | Jadwal Sholat (`test/fixtures/kemenag_jadwal.json`) | `DATA BELUM DIISI` | `-` | `-` | Isi 10 kota uji × 4 tanggal dari Bimas Islam Kemenag RI |
 
 ---

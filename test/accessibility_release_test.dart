@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nurani/app/app.dart';
 import 'package:nurani/app/router.dart';
 import 'package:nurani/app/theme.dart';
+import 'package:nurani/app/widgets/launch_motion_overlay.dart';
 import 'package:nurani/core/db/database_providers.dart';
 import 'package:nurani/core/db/quran_database.dart';
 import 'package:nurani/core/db/user_database.dart';
@@ -224,6 +225,61 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(Duration.zero);
+    });
+
+    testWidgets('animasi pembuka LaunchMotionOverlay berjalan halus lalu terlepas otomatis', (tester) async {
+      final prefs = await SharedPreferences.getInstance();
+      await PreferencesRepository(prefs).saveOnboardingCompleted(true);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            enableLaunchMotionProvider.overrideWithValue(true),
+            quranDatabaseProvider.overrideWith((ref) async => quranDb),
+            userDatabaseProvider.overrideWith((ref) async => userDb),
+          ],
+          child: const NuraniApp(),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.byType(LaunchMotionOverlay), findsOneWidget);
+      expect(find.text('Nurani'), findsOneWidget);
+      expect(find.text('Al-Quran · Sholat · Tahlil · Doa'), findsOneWidget);
+
+      // Setelah animasi selesai (~1,45 dtk), overlay otomatis terlepas
+      await tester.pumpAndSettle();
+      expect(find.byType(LaunchMotionOverlay), findsNothing);
+      expect(find.text('Sholat berikutnya'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(Duration.zero);
+    });
+
+    testWidgets('LaunchMotionOverlay langsung selesai saat MediaQuery.disableAnimations aktif', (tester) async {
+      var completed = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('id'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          theme: NuraniTheme.light(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: true),
+            child: child!,
+          ),
+          home: LaunchMotionOverlay(
+            onCompleted: () => completed = true,
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(completed, isTrue);
     });
   });
 

@@ -122,3 +122,8 @@ Atas permintaan pemilik proyek, ditambahkan skrip pipeline `tool/build_content_d
 - **`assets/data/quran.db`** (Tanzil Uthmani v1.1 + Terjemahan Kemenag RI) melalui `quran_refs` untuk seluruh ayat Al-Quran dalam Tahlil, Doa Orang Tua, Ziarah Kubur, dan Doa dari Al-Quran.
 
 Tidak ada teks Arab atau terjemahan yang diketik ulang dari ingatan AI; seluruh checksum SHA-256 dicatat di `assets/data/SOURCES.md` dan 100% entri lulus validasi ketat `source` + `reviewed_by` di `tool/validate_content_data.py`.
+
+## Pembaruan v1.0.2 — Motion Pembuka Aplikasi & Perluasan Koleksi 247 Doa (2026-12-17)
+
+1. **Motion animasi pembuka (`LaunchMotionOverlay`)**: Ditambahkan overlay pembuka ringan berbasis `CustomPainter` + satu `AnimationController` (`~1,45 dtk`) di `lib/app/widgets/launch_motion_overlay.dart` (diaktifkan lewat `enableLaunchMotionProvider` di `main.dart`). Menampilkan emblem Rub el Hizb + bulan sabit & bintang cahaya emas lembut dengan rotasi geometris halus, wordmark *Nurani*, lalu melarut bersih dan otomatis terlepas dari widget tree. Menghormati pengaturan aksesibilitas sistem (`MediaQuery.disableAnimations`).
+2. **Perluasan koleksi doa (`247 doa` di `18 kategori` + `8 doa Ramadhan`)**: `tool/build_content_data.py` kini mencakup seluruh 226 doa lengkap dari EQuran.id (*Hisnul Muslim*) ditambah 24 doa Al-Quran via `quran_refs` (`quran.db`) termasuk kategori baru (*Keluarga & Anak*, *Rezeki, Hutang & Ilmu*, *Saat Sedih & Sulit*, *Ampunan & Kebaikan*, *Perlindungan & Keteguhan*, *Adab, Puasa & Hari Raya*) serta doa Witir & Takbir Hari Raya pada `ramadhan_doa.json`.

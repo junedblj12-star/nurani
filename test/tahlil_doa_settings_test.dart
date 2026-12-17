@@ -123,8 +123,8 @@ void main() {
         quranRepository: quranRepo,
       );
       expect(doaDataset.status, 'VERIFIED_PUBLIC_SOURCE');
-      expect(doaDataset.categories.length, 12);
-      expect(doaDataset.items.length, greaterThanOrEqualTo(70));
+      expect(doaDataset.categories.length, 18);
+      expect(doaDataset.items.length, greaterThanOrEqualTo(240));
       expect(
         doaDataset.categories.any(
           (c) => c.id == 'ziarah_kubur' && c.name == 'Ziarah Kubur',

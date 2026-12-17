@@ -13,6 +13,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get appTitle => 'Nurani';
 
   @override
+  String get launchTagline => 'Al-Quran · Sholat · Tahlil · Doa';
+
+  @override
   String get navHome => 'Beranda';
 
   @override
